@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NPL Scorecards</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f5f5f5; }
+        h1 { color: #1a472a; }
+        .match-card { background: white; padding: 20px; margin: 15px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .match-card h2 { margin: 0 0 8px 0; font-size: 18px; }
+        .match-card p { margin: 4px 0; color: #555; font-size: 14px; }
+        .match-card a { display: inline-block; margin-top: 10px; padding: 8px 16px; background: #1a472a; color: white; text-decoration: none; border-radius: 4px; }
+        .match-card a:hover { background: #2d6a4f; }
+    </style>
+</head>
+<body>
+    <h1>NPL Scorecards</h1>
+    {% for match in matches %}
+    <div class="match-card">
+        <h2>{{ match.team1 }} vs {{ match.team2 }}</h2>
+        <p> {{ match.venue }}</p>
+        <p> {{ match.date }}</p>
+        <p> {{ match.result }}</p>
+        <a href="{% url 'match_detail' match.pk %}">View Scorecard →</a>
+    </div>
+    {% empty %}
+    <p>No matches found.</p>
+    {% endfor %}
+</body>
+</html>
