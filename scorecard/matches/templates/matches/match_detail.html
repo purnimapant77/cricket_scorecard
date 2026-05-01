@@ -1,68 +1,53 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Scorecard</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #f5f5f5; }
-        h1 { color: #1a472a; }
-        h2 { color: #2d6a4f; border-bottom: 2px solid #2d6a4f; padding-bottom: 6px; }
-        h3 { color: #333; margin-top: 20px; }
-        .result { background: #1a472a; color: white; padding: 10px 16px; border-radius: 6px; display: inline-block; margin-bottom: 20px; }
-        table { width: 100%; border-collapse: collapse; background: white; margin-bottom: 20px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        th { background: #1a472a; color: white; padding: 10px; text-align: left; font-size: 14px; }
-        td { padding: 9px 10px; border-bottom: 1px solid #eee; font-size: 14px; }
-        tr:last-child td { border-bottom: none; }
-        tr:hover td { background: #f9f9f9; }
-        .back { display: inline-block; margin-bottom: 20px; color: #1a472a; text-decoration: none; font-weight: bold; }
-        .innings-summary { background: white; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 15px; }
-    </style>
-</head>
-<body>
-    <a class="back" href="{% url 'match_list' %}">← Back to Matches</a>
-    <h1>{{ match.team1 }} vs {{ match.team2 }}</h1>
-    <p>📍 {{ match.venue }} &nbsp;|&nbsp; 📅 {{ match.date }}</p>
-    <div class="result">🏆 {{ match.result }}</div>
+{% extends 'matches/base.html' %}
 
-    {% for innings in innings_list %}
-    <h2>{{ innings.batting_team }} Innings</h2>
-    <div class="innings-summary">
-        <strong>{{ innings.total_runs }}/{{ innings.wickets }}</strong> in {{ innings.overs }} overs &nbsp;|&nbsp; Extras: {{ innings.extras }}
-    </div>
+{% block title %}{{ match.team1 }} vs {{ match.team2 }}{% endblock %}
 
-    <h3>Batting</h3>
-    <table>
-        <tr>
-            <th>Batter</th><th>Dismissal</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th>
-        </tr>
-        {% for entry in innings.batting.all %}
-        <tr>
-            <td>{{ entry.player_name }}</td>
-            <td style="color:#777; font-size:13px;">{{ entry.dismissal }}</td>
-            <td><strong>{{ entry.runs }}</strong></td>
-            <td>{{ entry.balls }}</td>
-            <td>{{ entry.fours }}</td>
-            <td>{{ entry.sixes }}</td>
-            <td>{{ entry.strike_rate }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+{% block content %}
+<a class="back-link" href="{% url 'match_list' %}">← Back to Matches</a>
 
-    <h3>Bowling</h3>
-    <table>
-        <tr>
-            <th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th>
-        </tr>
-        {% for entry in innings.bowling.all %}
-        <tr>
-            <td>{{ entry.player_name }}</td>
-            <td>{{ entry.overs }}</td>
-            <td>{{ entry.maidens }}</td>
-            <td>{{ entry.runs }}</td>
-            <td><strong>{{ entry.wickets }}</strong></td>
-            <td>{{ entry.economy }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+<h1 style="color: #1a472a; margin-bottom: 8px;">{{ match.team1 }} vs {{ match.team2 }}</h1>
+<p style="color: #555; font-size: 14px;">📍 {{ match.venue }} &nbsp;|&nbsp; 📅 {{ match.date }}</p>
+<div class="result-badge">🏆 {{ match.result }}</div>
+
+{% for innings in innings_list %}
+<h2 class="section-title">{{ innings.batting_team }} Innings</h2>
+<div class="innings-summary">
+    <strong>{{ innings.total_runs }}/{{ innings.wickets }}</strong> in {{ innings.overs }} overs &nbsp;|&nbsp; Extras: {{ innings.extras }}
+</div>
+
+<h3 class="sub-title">Batting</h3>
+<table>
+    <tr>
+        <th>Batter</th><th>Dismissal</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th>
+    </tr>
+    {% for entry in innings.batting.all %}
+    <tr>
+        <td>{{ entry.player_name }}</td>
+        <td style="color:#777; font-size:13px;">{{ entry.dismissal }}</td>
+        <td><strong>{{ entry.runs }}</strong></td>
+        <td>{{ entry.balls }}</td>
+        <td>{{ entry.fours }}</td>
+        <td>{{ entry.sixes }}</td>
+        <td>{{ entry.strike_rate }}</td>
+    </tr>
     {% endfor %}
-</body>
-</html>
+</table>
+
+<h3 class="sub-title">Bowling</h3>
+<table>
+    <tr>
+        <th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th>
+    </tr>
+    {% for entry in innings.bowling.all %}
+    <tr>
+        <td>{{ entry.player_name }}</td>
+        <td>{{ entry.overs }}</td>
+        <td>{{ entry.maidens }}</td>
+        <td>{{ entry.runs }}</td>
+        <td><strong>{{ entry.wickets }}</strong></td>
+        <td>{{ entry.economy }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endfor %}
+{% endblock %}
